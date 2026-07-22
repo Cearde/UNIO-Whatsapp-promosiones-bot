@@ -1,0 +1,4 @@
+{
+    "appService.defaultWebAppToDeploy": "/subscriptions/98e87333-0aba-462f-91e7-5e65a4f8d264/resourceGroups/PBI-UNIO/providers/Microsoft.Web/sites/unio-promociones",
+    "appService.deploySubpath": "."
+}
