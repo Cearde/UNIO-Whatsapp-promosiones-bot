@@ -120,11 +120,20 @@ function buildContextSummary(contexto = {}) {
       }))
     : [];
 
+  const muestrasMedicas = Array.isArray(contexto.muestrasMedicas)
+    ? contexto.muestrasMedicas.slice(0, 20).map((m) => ({
+        nombre: m?.nombre || m?.muestra || 'Muestra médica',
+        descripcion: m?.descripcion || m?.detalles || '',
+        disponible: m?.disponible ?? m?.activo ?? true
+      }))
+    : [];
+
   return {
     medico,
     medicamentosDetectados: Array.isArray(contexto.medicamentosDetectados) ? contexto.medicamentosDetectados : [],
     cupones,
     cuponesVigentes,
+    muestrasMedicas,
     mensajeCupones: contexto.mensajeCupones || ''
   };
 }
@@ -141,7 +150,7 @@ async function generarRespuestaConversacional({ historial = [], contexto = {} })
       {
         role: 'system',
         content:
-          'Eres un asistente para medicos en WhatsApp. Mantienes una conversacion natural, breve y clara en espanol. Solo usas informacion del contexto entregado. Si el medico pregunta por cupones disponibles o vigentes, responde usando cuponesVigentes aunque no se hayan detectado medicamentos en el ultimo mensaje. Si no hay cupones, responde cordialmente y sugiere consultar otro medicamento.'
+          'Eres un asistente para medicos en WhatsApp. Mantienes una conversacion natural, breve y clara en espanol. Solo usas informacion del contexto entregado. Si el medico pregunta por promociones o cupones, responde usando cuponesVigentes. Si pregunta por muestras medicas, responde usando muestrasMedicas. Si no hay datos de promociones ni muestras, responde cordialmente y sugiere consultar otro medicamento o pedir ayuda.'
       },
       {
         role: 'system',

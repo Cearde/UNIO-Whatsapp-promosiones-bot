@@ -27,9 +27,7 @@ function readNumberEnv(name) {
   return Number.isNaN(value) ? undefined : value;
 }
 
-function getMongoUri() {
-  return process.env.MONGODB_URI;
-}
+
 
 function buildMongoOptions(mongoUri) {
   const useSrv = mongoUri.startsWith('mongodb+srv://');
@@ -64,11 +62,7 @@ function isTopologyClosedError(error) {
 }
 
 async function getClient() {
-  const mongoUri = getMongoUri();
 
-  if (!mongoUri) {
-    throw new Error('MONGODB_URI no esta configurado en las variables de entorno.');
-  }
 
   if (client) {
     return client;
