@@ -213,7 +213,8 @@ async function buscarMedicoPorTelefonoApi(telefono) {
   }
 
   const normalizedTelefono = String(telefono).replace(/\s+/g, '').trim();
-
+//console.log(normalizedTelefono);
+//console.log(`${apiUrl.replace(/\/$/, '')}/api/medicos/telefono/${encodeURIComponent(normalizedTelefono)}`);
   try {
     const response = await fetch(`${apiUrl.replace(/\/$/, '')}/api/medicos/telefono/${encodeURIComponent(normalizedTelefono)}`, {
       method: 'GET',

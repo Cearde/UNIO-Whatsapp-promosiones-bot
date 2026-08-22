@@ -108,7 +108,7 @@ app.post('/meta', (req, res) => {
         return;
       }
 
-      const telefonoMedico = `+${mensaje.from}`;
+      const telefonoMedico = mensaje.from;
       const textoRecibido = mensaje.text?.body;
 
       if (!textoRecibido || !textoRecibido.trim()) {
